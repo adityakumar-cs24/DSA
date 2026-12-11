@@ -1,21 +1,20 @@
 class Solution {
     public int longestOnes(int[] nums, int k) {
         int n = nums.length;
-        int l = 0;
-        int maxLen = 0;
+        int left = 0;
         int zeroCount = 0;
-        for(int r = 0; r < n; r++){
-            if(nums[r] == 0){
+
+        for(int right = 0; right < n; right++){
+            if(nums[right] == 0){
                 zeroCount++;
             }
-            while(zeroCount > k){
-                if(nums[l] == 0){
+            if(zeroCount > k){
+                if(nums[left] == 0){
                     zeroCount--;
                 }
-                l++;
+                left++;
             }
-            maxLen = Math.max(maxLen, r - l + 1);
         }
-        return maxLen;
+        return n - left;
     }
 }
