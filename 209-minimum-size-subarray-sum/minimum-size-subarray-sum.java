@@ -3,15 +3,15 @@ class Solution {
         int n = nums.length;
         int left = 0;
         int sum = 0;
-        int minLength = Integer.MAX_VALUE;
-        for (int right = 0; right < n; right++) {
+        int minLen = Integer.MAX_VALUE;
+        for(int right = 0; right < n; right++){ 
             sum += nums[right];
-            while (sum >= target) {
-                minLength = Math.min(minLength, right - left + 1);
+            while(sum >= target){
+                minLen = Math.min(minLen, right - left + 1);
                 sum -= nums[left];
                 left++;
             }
         }
-        return minLength == Integer.MAX_VALUE ? 0 : minLength;
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
     }
 }
