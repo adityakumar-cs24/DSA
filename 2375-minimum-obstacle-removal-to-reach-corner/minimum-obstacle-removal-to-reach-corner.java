@@ -1,49 +1,51 @@
 class Solution {
-    int n,m;
-    int []dx = new int[]{0,0,1,-1};
-    int []dy = new int[]{1,-1,0,0};
-    int [][]dp;
-    int [][]grid;
-    private boolean isValid(int i, int j, int cost) {
-        boolean valid = (Math.min(i,j)>=0 && i<n && j<m && dp[i][j]>cost+grid[i][j]);
-        if(valid) dp[i][j]=cost+grid[i][j];
-        return valid;
-    }
-    
     public int minimumObstacles(int[][] grid) {
-        this.grid = grid;
-        this.n = grid.length;
-        this.m = grid[0].length;
-        dp = new int[n][m];
-        for(int []row:dp)Arrays.fill(row,Integer.MAX_VALUE);
-        
-        Queue<int[]> queue = new LinkedList<>();
-        queue.add(new int[]{0,0,0});
-        int res = n*m+1;
-        
-        while(!queue.isEmpty()) {
-            int thisLevel = queue.size();
-            while(thisLevel-->0 ) {
-                int []temp = queue.remove();
-                int i=temp[0], j=temp[1];
-                if(i==n-1 && j == m-1) {
-                    res = Math.min(res, temp[2]);
-                    continue;
-                }
-                
-                if(temp[2]>dp[i][j]) {
-                    continue;
-                }
-                
-               for(int k=0;k<4;k++) {
-                    int newI = i+dx[k], newJ = j+dy[k];
-                   
-                    if(isValid(newI, newJ, temp[2])) {
-                        queue.add(new int[]{newI, newJ, dp[newI][newJ]});
-                    }
-                }
+        int row = grid.length;
+        int col = grid[0].length;
+
+        Deque<int[]> q = new LinkedList<>();
+        int[][] visited = new int[row][col];
+        for (int[] arr : visited) Arrays.fill(arr, Integer.MAX_VALUE);
+
+        if (grid[0][0] == 1) {
+            q.offer(new int[]{0, 0, 1});
+            visited[0][0] = 1;
+        } else {
+            q.offer(new int[]{0, 0, 0});
+            visited[0][0] = 0;
+        }
+
+        int[] X = {1, 0, -1, 0};
+        int[] Y = {0, -1, 0, 1};
+
+        while (!q.isEmpty()) {
+            int[] cur = q.pollFirst();
+            int cur_x = cur[0];
+            int cur_y = cur[1];
+            int cur_e = cur[2];
+
+            if (cur_x == row - 1 && cur_y == col - 1) return cur_e;
+            if (cur_e > visited[cur_x][cur_y]) continue;
+
+            for (int i = 0; i < 4; i++) {
+                int next_x = cur_x + X[i];
+                int next_y = cur_y + Y[i];
+                if (next_x >= row || next_x < 0 || next_y >= col || next_y < 0) continue;
+
+                int next_e = cur_e + grid[next_x][next_y];
+
+                if (next_e >= visited[next_x][next_y]) continue;
+
+                visited[next_x][next_y] = next_e;
+
+                if (grid[next_x][next_y] == 0) {
+                    q.addFirst(new int[]{next_x, next_y, next_e});
+                } else {
+                    q.addLast(new int[]{next_x, next_y, next_e});
+                }           
             }
         }
-        return res;
+
+        return visited[row - 1][col - 1];
     }
 }
