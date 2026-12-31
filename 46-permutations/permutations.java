@@ -4,11 +4,11 @@ class Solution {
         List<Integer> curr = new ArrayList<>();
         boolean[] used = new boolean[nums.length];
 
-        solve(nums, curr, ans, used);
+        solve(nums, used, curr, ans);
         return ans;
     }
-    void solve(int[] nums, List<Integer> curr, List<List<Integer>> ans, boolean[] used){
-        if(nums.length == curr.size()){
+    void solve(int[] nums, boolean[] used, List<Integer> curr, List<List<Integer>> ans){
+        if(curr.size() == nums.length){
             ans.add(new ArrayList<>(curr));
             return;
         }
@@ -18,7 +18,7 @@ class Solution {
             }
             used[i] = true;
             curr.add(nums[i]);
-            solve(nums, curr, ans, used);
+            solve(nums, used, curr, ans);
             curr.remove(curr.size() - 1);
             used[i] = false;
         }
